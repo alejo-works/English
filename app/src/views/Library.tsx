@@ -4,6 +4,7 @@ import type { DeckItem } from '../types'
 import { formatInterval, State, STATE_LABEL } from '../lib/scheduler'
 import { AREA_LABEL, REGISTER_LABEL, TYPE_LABEL } from '../lib/labels'
 import RegisterBadge from '../components/RegisterBadge'
+import { PronunciationButton } from '../components/Pronunciation'
 
 type Section = 'vocab' | 'error'
 
@@ -188,6 +189,7 @@ function LibRow({ item, data, now, open, onToggle }: { item: DeckItem; data: Dec
               <p className="example-en">{item.data.example_en}</p>
               {item.data.example_es && <p className="example-es">{item.data.example_es}</p>}
               {item.data.notes && <p className="notes">{item.data.notes}</p>}
+              <PronunciationButton english={item.data.english} compact />
               <div className="tags">
                 <span className="tag">{TYPE_LABEL[item.data.type]}</span>
                 <span className="tag">{AREA_LABEL[item.data.area]}</span>

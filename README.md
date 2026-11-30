@@ -89,9 +89,10 @@ python scripts/validate_csv.py
   - Móvil: toca para girar; con la tarjeta girada, desliza → Good y ← Again.
   - Modos: `EN → ES`, `ES → EN`, **Oído** (suena la palabra y dices qué significa), **Dictado** (oyes el ejemplo y lo escribes; la app marca las diferencias) y **Cloze** (el ejemplo con la expresión tapada). El altavoz lee la palabra o el ejemplo con voz en-US.
   - Las tarjetas de error se responden escribiendo la frase corregida. Tras comprobar, el botón sugerido (Good / Hard / Again) sale marcado y `Enter` lo elige.
+  - **Ejemplos reales:** en el reverso de cada tarjeta (y en el frente del modo Oído) abre vídeos de YouGlish donde alguien dice esa expresión con acento US, con subtítulos, siguiente/anterior y velocidad 0.75×. Abajo, enlaces a YouGlish, PlayPhrase y Yarn (clips de pelis y series, mejor para slang). Necesita conexión.
   - **Practicar mis errores** (en Hoy o en Biblioteca → Errores) abre un repaso solo con `errors.csv`.
   - Las tarjetas `slang` e `informal` llevan un aviso para no usarlas con clientes.
-- **Biblioteca:** búsqueda y filtros por tipo, área, registro, fuente y estado.
+- **Biblioteca:** búsqueda y filtros por tipo, área, registro, fuente y estado; cada tarjeta tiene su botón de ejemplos reales.
 - **Progreso:** retención real (30 días), aciertos, calendario de actividad, previsión de 14 días, estado del mazo, tarjetas que llevan X días sin verse y lo que más fallas.
 - **Ajustes:** sincronización, tema, nuevas por día (20 por defecto), retención objetivo (90 %), voz, incluir errores, exportar/importar copia y **exportar a Anki** (.txt con tabuladores: en Anki, Archivo → Importar).
 

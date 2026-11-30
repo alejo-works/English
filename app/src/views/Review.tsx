@@ -18,6 +18,7 @@ import { speak, speechSupported } from '../lib/speech'
 import { AREA_LABEL, TYPE_LABEL } from '../lib/labels'
 import { diffWords, findCloze, type DiffResult } from '../lib/text'
 import RegisterBadge from '../components/RegisterBadge'
+import { PronunciationButton } from '../components/Pronunciation'
 
 export type ReviewFilter = 'all' | 'errors'
 
@@ -239,6 +240,7 @@ export default function Review({ data, settings, filter, onReviewed, onUndone, o
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement
       if (target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName)) return
+      if (document.body.dataset.modal) return // panel de pronunciación abierto
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault()
         if (!flipped) check()
@@ -515,6 +517,7 @@ function CardFront({ item, mode, onSpeak }: { item: DeckItem; mode: ReviewMode; 
           <button type="button" className="link-btn" onClick={() => onSpeak(v.example_en)}>
             Oír en una frase
           </button>
+          <PronunciationButton english={v.english} />
         </div>
       )
     case 'dictation':
@@ -594,7 +597,10 @@ function CardBack({ item, mode, onSpeak }: { item: DeckItem; mode: ReviewMode; o
           <p className="term">{v.spanish}</p>
         </>
       )}
-      <RegisterBadge register={v.register} />
+      <div className="back-tags">
+        <RegisterBadge register={v.register} />
+        <PronunciationButton english={v.english} />
+      </div>
       <div className="example">
         <div className="term-row">
           <p className="example-en">
